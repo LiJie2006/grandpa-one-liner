@@ -1,21 +1,27 @@
-"""One-line entry for the make.fun bounty: Grandpa's Funniest One-Liner."""
+"""Grandpa remembers, in one line, for a make.fun contest."""
 
 import os
 from pathlib import Path
 
 ENTRY = (
-    "Back in my day we didn't have Wi-Fi, we had to walk uphill "
-    "to be ignored by people in person."
+    "Back in my day we didn't have Wi-Fi, "
+    "we had to walk uphill to be ignored "
+    "by people in person."
 )
 
 
+def save_copy(text: str) -> None:
+    target = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if target:
+        folder = Path(target)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "entry.txt").write_text(text + "\n", encoding="utf-8")
+
+
 def main() -> None:
-    # Print the entry and, when asked, save it for the grader.
+    # Print the entry, then save a copy if the grader named a folder.
     print(ENTRY)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        Path(output_dir).mkdir(parents=True, exist_ok=True)
-        (Path(output_dir) / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    save_copy(ENTRY)
 
 
 if __name__ == "__main__":
